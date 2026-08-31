@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaClean — Nettoyage professionnel Paris & Île-de-France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0C2A43;
+    --navy-2: #123655;
+    --white: #FFFFFF;
+    --paper: #F5F7F8;
+    --green: #3E8B6C;
+    --green-light: #E8F3EE;
+    --ink: #142433;
+    --muted: #5B6B78;
+    --line: #E1E7EA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--navy);
+  }
+
+  .logo-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--navy) 55%, var(--green) 55%);
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 1px 2px rgba(12,42,67,0.08);
+  }
+
+  .btn-primary:hover {
+    background: #367a5e;
+    box-shadow: 0 6px 16px rgba(62,139,108,0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost-nav {
+    display: none;
+  }
+
+  @media (min-width: 860px) {
+    .btn-ghost-nav { display: inline-flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    background: var(--navy);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 84px 0 0;
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 96px 0 0;
+    }
+  }
+
+  .eyebrow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #BFD8CC;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .hero h1 {
+    color: var(--white);
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.12;
+    max-width: 15ch;
+  }
+
+  .hero p.sub {
+    color: #C6D3DD;
+    font-size: 1.1rem;
+    max-width: 46ch;
+    margin-top: 22px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+
+  .btn-outline-dark:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .hero-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #B9C9D3;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .hero-trust-item svg { flex-shrink: 0; }
+
+  /* Signature graphic: clean sweep */
+  .sweep-frame {
+    position: relative;
+    height: 340px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--navy-2);
+  }
+
+  @media (min-width: 900px) {
+    .sweep-frame { height: 400px; }
+  }
+
+  .sweep-frame svg { width: 100%; height: 100%; }
+
+  .hero-bottom-fade {
+    height: 64px;
+    background: var(--navy);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 88px 0; }
+
+  .section-head {
+    max-width: 640px;
+    margin-bottom: 52px;
+  }
+
+  .section-head .kicker {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    line-height: 1.22;
+  }
+
+  .section-head p {
+    color: var(--muted);
+    margin-top: 14px;
+    font-size: 1.03rem;
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 700px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: background 0.2s ease;
+  }
+
+  .service-card:hover { background: var(--paper); }
+
+  .service-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+
+  /* ---------- Why us strip ---------- */
+  .why {
+    background: var(--paper);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  @media (min-width: 760px) {
+    .why-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .why-item .num {
+    font-family: 'Sora', sans-serif;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .why-item h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+  }
+
+  .why-item p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 56px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 800px) {
+    .cta-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 56px 56px;
+    }
+  }
+
+  .cta-banner h2 {
+    color: var(--white);
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    max-width: 22ch;
+  }
+
+  .cta-banner .cta-sub {
+    color: #B9C9D3;
+    margin-top: 10px;
+    font-size: 0.98rem;
+  }
+
+  .cta-accent-line {
+    position: absolute;
+    top: 0;
+    right: -60px;
+    width: 220px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--green) 0%, transparent 100%);
+    opacity: 0.12;
+    transform: skewX(-12deg);
+  }
+
+  /* ---------- Zone / coverage ---------- */
+  .zone-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .zone-block { grid-template-columns: 1fr 1fr; }
+  }
+
+  .zone-list {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .zone-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .zone-list li:first-child { padding-top: 0; }
+
+  .zone-list strong { color: var(--ink); font-weight: 600; }
+
+  .zone-visual {
+    background: var(--green-light);
+    border-radius: 16px;
+    aspect-ratio: 1 / 0.85;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--navy);
+    color: #B9C9D3;
+    padding: 56px 0 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  @media (min-width: 700px) {
+    .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+  }
+
+  footer h4 {
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+  }
+
+  footer ul { list-style: none; }
+
+  footer li { margin-bottom: 10px; font-size: 0.94rem; }
+
+  footer a:hover { color: var(--white); }
+
+  .footer-bottom {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.86rem;
+    color: #8FA3AF;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* ---------- Motion (respectful, one-time) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .sweep-line {
+      animation: sweep 2.2s ease-in-out 0.3s both;
+    }
+    .hero h1, .hero p.sub, .hero-ctas, .hero-trust {
+      animation: rise 0.7s ease both;
+    }
+    .hero p.sub { animation-delay: 0.08s; }
+    .hero-ctas { animation-delay: 0.16s; }
+    .hero-trust { animation-delay: 0.24s; }
+  }
+
+  @keyframes sweep {
+    0% { transform: translateX(-8%); }
+    100% { transform: translateX(108%); }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile nav collapse */
+  @media (max-width: 700px) {
+    .nav-links-inline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="logo-mark"></span>
+      NovaClean
+    </div>
+    <nav class="nav-links nav-links-inline">
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi nous</a>
+      <a href="#zone">Zone d'intervention</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Demander un devis</a>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:0;">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow-badge"><span class="dot"></span>Paris & Île-de-France</span>
+      <h1>Un environnement de travail impeccable, sans y penser</h1>
+      <p class="sub">NovaClean prend en charge le nettoyage de vos locaux professionnels — bureaux, commerces, immeubles — avec une équipe formée et un service pensé pour les entreprises.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Demander un devis gratuit</a>
+        <a href="#services" class="btn btn-outline-dark">Voir nos prestations</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="#3E8B6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Devis gratuit
+        </div>
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="#3E8B6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Intervention rapide
+        </div>
+        <div class="hero-trust-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="#3E8B6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Personnel professionnel
+        </div>
+      </div>
+    </div>
+
+    <div class="sweep-frame">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="dust" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.1" fill="rgba(255,255,255,0.10)"/>
+            <circle cx="12" cy="9" r="0.8" fill="rgba(255,255,255,0.07)"/>
+            <circle cx="7" cy="14" r="1" fill="rgba(255,255,255,0.09)"/>
+          </pattern>
+          <linearGradient id="cleanGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5F7F8"/>
+            <stop offset="100%" stop-color="#E8F3EE"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#dust)"/>
+        <rect width="400" height="400" fill="url(#cleanGrad)" class="sweep-line" style="transform-origin:center;" clip-path="url(#clip)"/>
+        <clipPath id="clip">
+          <polygon points="0,0 120,0 40,400 -80,400"/>
+        </clipPath>
+        <g opacity="0.9">
+          <circle cx="200" cy="200" r="3" fill="#3E8B6C"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-bottom-fade"></div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Nos prestations</span>
+      <h2>Un service de nettoyage adapté à chaque type de local</h2>
+      <p>Quatre prestations pensées pour les besoins concrets des entreprises, avec des équipes équipées et un suivi simple.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="12" rx="1.5" stroke="#3E8B6C" stroke-width="1.6"/><path d="M3 8H19" stroke="#3E8B6C" stroke-width="1.6"/><path d="M8 18H14" stroke="#3E8B6C" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Nettoyage de bureaux</h3>
+        <p>Postes de travail, espaces communs et sanitaires entretenus régulièrement pour un cadre de travail sain et accueillant.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 9L11 4L18 9V18H4V9Z" stroke="#3E8B6C" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 18V13H13V18" stroke="#3E8B6C" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Nettoyage de commerces</h3>
+        <p>Vitrines, sols et espaces d'accueil soignés pour donner à vos clients une première impression irréprochable.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 18L9 6L13 14L16 9L18 18" stroke="#3E8B6C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Nettoyage après travaux</h3>
+        <p>Élimination des poussières et résidus de chantier pour rendre le local propre et immédiatement utilisable.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="5" y="3" width="12" height="16" rx="1" stroke="#3E8B6C" stroke-width="1.6"/><path d="M8 7H9M13 7H14M8 11H9M13 11H14M8 15H9M13 15H14" stroke="#3E8B6C" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Nettoyage d'immeubles</h3>
+        <p>Parties communes, halls et cages d'escalier entretenus pour préserver la valeur et l'image de votre bâtiment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Pourquoi NovaClean</span>
+      <h2>Un service pensé pour les contraintes des entreprises</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="num">01</div>
+        <h3>Devis gratuit</h3>
+        <p>Une estimation claire, sans engagement, adaptée à la taille et aux besoins de votre local.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">02</div>
+        <h3>Intervention rapide</h3>
+        <p>Une équipe disponible qui s'organise autour de vos horaires, y compris en dehors des heures d'ouverture.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">03</div>
+        <h3>Personnel professionnel</h3>
+        <p>Des agents formés, sérieux et discrets, qui respectent vos locaux et vos consignes.</p>
+      </div>
+      <div class="why-item">
+        <div class="num">04</div>
+        <h3>Adapté aux entreprises</h3>
+        <p>Des prestations calibrées pour les bureaux, commerces et immeubles, sans solution générique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zone">
+  <div class="wrap zone-block">
+    <div>
+      <span class="kicker">Zone d'intervention</span>
+      <h2 style="margin-top:10px; font-size:1.8rem;">Nous intervenons dans tout Paris et l'Île-de-France</h2>
+      <ul class="zone-list">
+        <li><strong>Paris</strong> — tous arrondissements</li>
+        <li><strong>Petite couronne</strong> — Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne</li>
+        <li><strong>Grande couronne</strong> — sur devis selon la localisation</li>
+      </ul>
+    </div>
+    <div class="zone-visual">
+      <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+        <circle cx="90" cy="90" r="70" stroke="#3E8B6C" stroke-width="1.4" stroke-dasharray="4 6"/>
+        <circle cx="90" cy="90" r="46" stroke="#3E8B6C" stroke-width="1.4" stroke-dasharray="4 6"/>
+        <circle cx="90" cy="90" r="6" fill="#0C2A43"/>
+        <path d="M90 20V38M90 142V160M20 90H38M142 90H160" stroke="#0C2A43" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div class="cta-accent-line"></div>
+      <div style="position:relative;">
+        <h2>Prêt pour un local impeccable ?</h2>
+        <p class="cta-sub">Décrivez-nous votre local, nous revenons vers vous avec un devis gratuit sous peu.</p>
+      </div>
+      <a href="mailto:contact@novaclean.fr" class="btn btn-primary" style="position:relative;">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-logo">
+        <span class="logo-mark"></span>
+        NovaClean
+      </div>
+      <p style="max-width:32ch; font-size:0.94rem;">Nettoyage professionnel pour bureaux, commerces et immeubles à Paris et en Île-de-France.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#zone">Zone d'intervention</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@novaclean.fr">contact@novaclean.fr</a></li>
+        <li>Paris & Île-de-France</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 NovaClean. Tous droits réservés.</span>
+    <span>Nettoyage professionnel — Paris & Île-de-France</span>
+  </div>
+</footer>
+
+</body>
+</html>
